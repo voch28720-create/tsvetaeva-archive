@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кружевной архивъ — Поэма Горы · Поэма Конца</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/archivo@latest/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/archivo@latest/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/archivo@latest/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/archivo@latest/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/inter@latest/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/inter@latest/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/inter@latest/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/ibm-plex-mono@latest/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/ibm-plex-mono@latest/500.css">
+<style>
+:root{
+  --ink:#0d0d0d; --paper:#f2f1ee; --paper2:#e7e5df; --paper3:#dcd9d2;
+  --mid:#6f6d68; --line:#c9c7c1; --dim:#8a8884; --bg:#0e0e0e; --mast:58px;
+  --display:'Archivo','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --body:'Inter',system-ui,'Segoe UI',Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  --halftone:radial-gradient(#2f2f2f 1.1px, transparent 1.2px);
+  --hatch:repeating-linear-gradient(45deg,#4a4a4a,#4a4a4a 2px,transparent 2px,transparent 5px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--paper);font-family:var(--body);min-height:100vh;overflow-x:hidden;padding-top:var(--mast);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;
+  background:radial-gradient(780px 540px at 18% 8%,rgba(255,255,255,.06),transparent 62%),
+             radial-gradient(700px 500px at 84% 92%,rgba(255,255,255,.045),transparent 60%);
+  animation:drift 30s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;background-image:var(--grain);opacity:.5;mix-blend-mode:overlay}
+@keyframes drift{0%{transform:translate3d(-2%,-1%,0) scale(1)}100%{transform:translate3d(3%,2%,0) scale(1.07)}}
+::-webkit-scrollbar{width:13px;height:13px}
+::-webkit-scrollbar-track{background:#070707;border-left:1px solid #232323}
+::-webkit-scrollbar-thumb{background:#3d3d3d;border:3px solid #070707}
+*{scrollbar-color:#3d3d3d #070707;scrollbar-width:thin}
+.mast{position:fixed;top:0;left:0;right:0;height:var(--mast);z-index:9000;background:rgba(9,9,9,.95);
+  border-bottom:1px solid #2b2b2b;backdrop-filter:blur(9px);display:flex;align-items:center;gap:12px;padding:0 16px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.mast .brand{color:var(--paper);white-space:nowrap;font-family:var(--display);font-weight:900;font-size:13px;letter-spacing:.02em}
+.mast nav{display:flex;gap:2px}
+.mast nav a{color:var(--dim);text-decoration:none;padding:7px 10px;border:1px solid transparent;transition:.2s}
+.mast nav a:hover{color:var(--paper);border-color:#3a3a3a}
+.mast nav a[aria-current="true"]{color:var(--ink);background:var(--paper);border-color:var(--paper)}
+.mast .dots{display:flex;gap:4px;margin:0 auto;overflow:hidden}
+.mast .dot{width:15px;height:8px;border:1px solid #4a4a4a;transition:.3s;flex:none}
+.mast .dot.sealed{background:var(--paper);border-color:var(--paper)}
+.mast .dot.skipped{background-image:var(--hatch);border-color:#5a5a5a}
+.mast .dot.cur{border-color:var(--paper);box-shadow:0 0 0 2px rgba(242,241,238,.22)}
+.mast .num{color:var(--paper);white-space:nowrap}
+.mast .num b{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.mast button{font:inherit;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);background:none;border:1px solid #3a3a3a;padding:7px 10px;cursor:pointer;transition:.2s;white-space:nowrap}
+.mast button:hover{color:var(--paper);border-color:var(--paper)}
+.mast button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.wrap{max-width:1220px;margin:0 auto;padding:26px 16px 90px;position:relative;z-index:1}
+.wrap.jolt{animation:jolt .34s ease}
+@keyframes jolt{20%{transform:translate(-5px,2px)}45%{transform:translate(6px,-2px)}70%{transform:translate(-3px,1px)}100%{transform:none}}
+section{scroll-margin-top:calc(var(--mast) + 18px)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);flex-wrap:wrap}
+.card{background:var(--paper);background-image:var(--grain);color:var(--ink);padding:26px 30px 30px;box-shadow:0 22px 50px rgba(0,0,0,.55);position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.card:hover{transform:translateY(-4px);box-shadow:0 32px 64px rgba(0,0,0,.68)}
+.card.flush{padding:0}
+.card.shake{animation:shake .4s ease}
+@keyframes shake{10%,90%{transform:translateX(-3px)}30%,70%{transform:translateX(6px)}50%{transform:translateX(-7px)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.tag{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;border-top:2px solid var(--ink);padding-top:11px;margin-bottom:16px;display:flex;justify-content:space-between;gap:10px}
+.tag i{font-style:normal;color:var(--mid)}
+.display{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(42px,7.4vw,96px);line-height:.82;letter-spacing:-.055em}
+.display .thin{-webkit-text-stroke:1.6px var(--ink);color:transparent}
+.subline{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(15px,1.9vw,21px);line-height:1.24;margin-top:18px}
+.lead{font-size:13.5px;line-height:1.68;color:#3a3936;max-width:54ch;margin-top:14px}
+.rule{height:1px;background:var(--line);margin:20px 0}
+.cover{background:var(--paper);background-image:var(--grain);color:var(--ink);padding:26px;box-shadow:0 34px 80px rgba(0,0,0,.66);animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.cover-grid{display:grid;grid-template-columns:minmax(220px,.8fr) 1.2fr;gap:30px;margin-top:20px}
+.cover-right{display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.seat{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.seat-num{text-align:right}
+.plate{position:relative;background:#141414;background-image:var(--halftone);background-size:7px 7px;min-height:340px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(.9);display:none}
+.plate span{font-family:var(--display);font-weight:900;font-size:clamp(66px,11vw,124px);line-height:.8;letter-spacing:-.06em;-webkit-text-stroke:2px #4e4e4e;color:transparent}
+.plate em{font-family:var(--mono);font-style:normal;font-size:10px;letter-spacing:.3em;color:#5c5c5c}
+.plate .cap{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;padding:8px 11px;z-index:2}
+.setgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.setblock .lbl{font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:8px}
+.seg{display:flex;border:1px solid var(--ink);flex-wrap:wrap}
+.seg button{flex:1;min-width:64px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:11px 8px;background:transparent;border:0;border-right:1px solid var(--ink);cursor:pointer;color:var(--ink);transition:.18s}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--paper3)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button small{display:block;font-size:8px;letter-spacing:.1em;opacity:.65;margin-top:3px}
+.best{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-top:16px}
+.howto{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}
+.howto div{background:var(--paper);padding:13px 14px}
+.howto b{display:block;font-family:var(--display);font-weight:900;font-size:19px;letter-spacing:-.02em}
+.howto span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mid);margin-top:7px;line-height:1.5}
+.row{display:grid;gap:22px;margin-top:22px}
+.r-31{grid-template-columns:3fr 1fr}
+.r-21{grid-template-columns:2fr 1fr}
+.r-13{grid-template-columns:1fr 3fr}
+.r-act{grid-template-columns:1.3fr 1fr 1fr}
+.r-full{grid-template-columns:1fr}
+.poem{font-family:var(--display);font-weight:600;font-size:clamp(22px,2.9vw,36px);line-height:1.22;letter-spacing:-.022em;white-space:pre-line}
+.qmeta{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);margin-bottom:14px;font-weight:400}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.badge{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--ink);padding:4px 8px}
+.badge.solid{background:var(--ink);color:var(--paper)}
+.ink-row{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.inknum{font-family:var(--display);font-weight:900;font-size:clamp(60px,9vw,124px);line-height:.76;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.inkcap{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-top:10px}
+.delta{font-family:var(--mono);font-size:12px;letter-spacing:.1em;margin-top:8px;height:16px}
+.delta.down{color:#8a8884}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{background:#fff;border:1px solid var(--ink);padding:16px 20px;font-family:var(--display);font-weight:600;font-size:17px;line-height:1.38;letter-spacing:-.012em;color:var(--ink);white-space:pre-line;text-align:left;cursor:pointer;transition:transform .2s,background .2s,color .2s,opacity .2s;display:flex;gap:14px;align-items:flex-start}
+.opt .num{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--mid);flex:none;width:18px;margin-top:5px}
+.opt .dot{flex:none;width:15px;height:15px;border:2px solid var(--ink);border-radius:50%;margin-top:4px;transition:.2s}
+.opt:hover:not(:disabled){transform:translateX(7px)}
+.opt[aria-pressed="true"],.opt.good{background:var(--ink);color:var(--paper)}
+.opt[aria-pressed="true"] .num,.opt.good .num{color:#9a9a9a}
+.opt[aria-pressed="true"] .dot,.opt.good .dot{background:var(--paper);border-color:var(--paper);box-shadow:inset 0 0 0 3px var(--ink)}
+.opt.bad{border-style:dashed;opacity:.45;cursor:not-allowed}
+.opt.bad .dot{background-image:var(--hatch)}
+.opt:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{font-family:'Archivo',Arial,sans-serif;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:16px 20px;border:2px solid #0d0d0d;cursor:pointer;border-radius:0;transition:all .2s;display:inline-block;text-align:center;min-height:50px;line-height:1.25;background:#0d0d0d;color:#f2f1ee}
+.btn:hover:not(:disabled){background:#f2f1ee;color:#0d0d0d}
+.btn.line{background:#fff;color:#0d0d0d;border-color:#0d0d0d}
+.btn.line:hover:not(:disabled){background:#0d0d0d;color:#f2f1ee}
+.btn.hero{width:100%;margin-top:20px;font-weight:800;font-size:15px;letter-spacing:.2em;padding:22px;display:block;min-height:60px}
+.btn.hero:hover:not(:disabled){letter-spacing:.26em}
+.btn:disabled{opacity:.3;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.mast .btn:focus-visible{outline-color:var(--paper)}
+.verdict{font-family:var(--display);font-weight:700;font-size:clamp(18px,2.1vw,27px);line-height:1.2;letter-spacing:-.02em;text-transform:uppercase;margin-top:14px}
+.verdict.no{color:#7a7873}
+.vsub{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mid);margin-top:10px;line-height:1.6}
+.seal-wrap{display:flex;justify-content:center;min-height:104px;align-items:center}
+.seal{display:block;flex:none}
+.hit{animation:stamp .52s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes stamp{0%{transform:scale(1.75) rotate(-12deg);opacity:0}55%{transform:scale(.93) rotate(2deg);opacity:1}100%{transform:none}}
+.note{font-size:14px;line-height:1.62;color:#3a3936;margin-top:12px}
+.note.dim{color:var(--mid);font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;line-height:1.8}
+.empty{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);line-height:1.8}
+.stamps{display:flex;flex-wrap:wrap;gap:24px}
+.stamp{width:150px;animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.stamp-n{font-family:var(--display);font-weight:800;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;margin-top:12px;line-height:1.22}
+.stamp-d{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-top:5px}
+.atlas{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.spec{border:1px solid var(--line);background:#fff;padding:16px 18px;margin-top:12px}
+.spec .q{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.35;white-space:pre-line;color:var(--ink)}
+.spec .q b{background:var(--ink);color:var(--paper);padding:0 4px}
+.spec .src{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-top:10px}
+.spec .why{font-size:13px;line-height:1.6;color:#3a3936;margin-top:8px}
+.veil{position:fixed;inset:0;z-index:9500;background:rgba(7,7,7,.94);display:flex;align-items:flex-start;justify-content:center;padding:calc(var(--mast) + 24px) 16px 44px;overflow:auto;animation:fade .3s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{background:var(--paper);background-image:var(--grain);color:var(--ink);max-width:860px;width:100%;padding:32px;box-shadow:0 40px 90px rgba(0,0,0,.8);animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.sheet .display{font-size:clamp(34px,6vw,72px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.stat{background:var(--paper);padding:15px 13px}
+.stat b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(26px,3.6vw,44px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-top:9px}
+.proto{margin-top:20px;border:1px solid var(--line);max-height:300px;overflow:auto}
+.prow{display:grid;grid-template-columns:32px 1fr 84px 96px 62px;gap:9px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px}
+.prow:last-child{border-bottom:0}
+.prow.head{background:var(--paper2);text-transform:uppercase;letter-spacing:.16em;font-size:9px;color:var(--mid);position:sticky;top:0;z-index:2}
+.prow .snip{font-family:var(--display);font-weight:600;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .st{text-transform:uppercase;letter-spacing:.14em;font-size:8.5px}
+.prow .st.s{color:var(--ink)}.prow .st.k{color:var(--mid)}
+.prow .fg{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.prow .dl{text-align:right;font-variant-numeric:tabular-nums}
+.sheet-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.sheet-actions .btn{flex:1;min-width:180px}
+.foot{display:none !important}
+#fx{position:fixed;inset:0;z-index:9600;pointer-events:none}
+.hidden{display:none !important}
+@media(max-width:900px){
+  .cover-grid,.r-31,.r-21,.r-13,.r-act,.atlas{grid-template-columns:1fr}
+  .plate{min-height:280px}
+  .mast .dots,.mast nav{display:none}
+  .stats,.howto{grid-template-columns:repeat(2,1fr)}
+  .setgrid{grid-template-columns:1fr}
+  .prow{grid-template-columns:26px 1fr 74px 62px;font-size:9px}
+  .prow .fg{display:none}
+}
+@media(max-width:560px){
+  .mast{gap:8px;padding:0 10px;font-size:9px;letter-spacing:.12em}
+  .mast .clock{display:none}
+  .wrap{padding:16px 11px 60px}
+  .card,.cover,.sheet{padding:18px}
+  .opt{font-size:15.5px;padding:14px 15px}
+  .howto,.stats{grid-template-columns:1fr}
+  .btn{min-height:44px;padding:14px 16px}
+  .btn.hero{font-size:13px;padding:18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}body::before{animation:none}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <span class="brand">КРУЖЕВНОЙ АРХИВЪ</span>
+  <nav>
+    <a href="#fond" data-nav="fond" aria-current="true">Фонд</a>
+    <a href="#igra" data-nav="igra">Игра</a>
+    <a href="#atlas" data-nav="atlas">Атлас фигур</a>
+    <a href="#poet" data-nav="poet">О поэте</a>
+  </nav>
+  <div class="dots" id="dots" aria-label="Прогресс круга"></div>
+  <span class="num clock">время <b id="clock">0:00</b></span>
+  <span class="num">чернила <b id="mast-ink">30</b></span>
+  <button id="snd" aria-pressed="true" title="Звук">звук</button>
+  <button id="restart-top" title="Новый круг">заново</button>
+</header>
+<canvas id="fx"></canvas>
+<div class="wrap" id="wrap">
+<section id="fond">
+  <div class="meta" style="margin-bottom:14px"><span>Издание первое</span><span>Фонд 1924</span><span>М. И. Цветаева</span></div>
+  <div class="cover">
+    <div class="meta"><span>Цифровой фонд</span><span>Серебряный век</span><span>Черно-белая серия</span></div>
+    <div class="cover-grid">
+      <div class="plate" data-plate>
+        <img alt="Марина Цветаева, 1913" data-srcs="1913.jpg">
+        <span>МЦ</span><em>1892 — 1941</em>
+        <div class="cap">Марина Цветаева · 1913</div>
+      </div>
+      <div class="cover-right">
+        <div>
+          <h1 class="display">Кружев-<br>ной <span class="thin">Архивъ</span></h1>
+          <p class="subline">Поэма Горы<br>Поэма Конца</p>
+          <p class="lead">Сорок листов 1924 года, сверенных по авторскому тексту. У каждого — три версии строки: одна цветаевская, две подделки. Найдите подлинную пунктуацию и запечатайте лист сургучом. Две фигуры: <strong>эллипсис</strong> — тире на месте пропущенного члена, и <strong>парцелляция</strong> — дробление фразы точками и тире.</p>
+        </div>
+        <div class="seat">
+          <span id="cover-seal"></span>
+          <div class="seat-num"><div class="inknum">30</div><div class="inkcap">стартовый запас</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="setgrid">
+      <div class="setblock"><div class="lbl">Фонд</div>
+        <div class="seg" id="seg-fund" role="group" aria-label="Фонд">
+          <button data-v="gora" aria-pressed="true">Гора<small>20 листов</small></button>
+          <button data-v="konec" aria-pressed="false">Конец<small>20 листов</small></button>
+          <button data-v="all" aria-pressed="false">Оба<small>40 листов</small></button>
+        </div></div>
+      <div class="setblock"><div class="lbl">Фигура</div>
+        <div class="seg" id="seg-fig" role="group" aria-label="Фигура">
+          <button data-v="all" aria-pressed="true">Обе</button>
+          <button data-v="ell" aria-pressed="false">Эллипсис</button>
+          <button data-v="par" aria-pressed="false">Парцелляция</button>
+        </div></div>
+      <div class="setblock"><div class="lbl">Длина круга</div>
+        <div class="seg" id="seg-len" role="group" aria-label="Длина круга">
+          <button data-v="10" aria-pressed="true">10</button>
+          <button data-v="20" aria-pressed="false">20</button>
+          <button data-v="0" aria-pressed="false">Все</button>
+        </div></div>
+    </div>
+    <div class="setgrid" style="grid-template-columns:1fr 2fr">
+      <div class="setblock"><div class="lbl">Режим</div>
+        <div class="seg" id="seg-mode" role="group" aria-label="Режим">
+          <button data-v="normal" aria-pressed="true">Обычный</button>
+          <button data-v="strict" aria-pressed="false">Строгий</button>
+          <button data-v="archive" aria-pressed="false">Архивный</button>
+        </div></div>
+      <div class="setblock"><div class="lbl">Условия выбранного режима</div>
+        <p class="best" id="mode-desc" style="margin-top:0"></p>
+        <p class="best" id="best-line"></p></div>
+    </div>
+    <div class="howto">
+      <div><b>+10…48</b><span>чернил за верный лист</span></div>
+      <div><b>−2…−7</b><span>штраф за ошибку</span></div>
+      <div><b>×3</b><span>серия даёт печать</span></div>
+      <div><b>1–3 · ⏎</b><span>выбор и проверка</span></div>
+    </div>
+    <div class="rule"></div>
+    <div class="meta"><span id="round-summary">круг готов</span><span>n — далее · h — справка</span><span>сургуч · бумага · грань</span></div>
+  </div>
+  <button class="btn hero" id="open">Сорвать печать и открыть архив</button>
+</section>
+<section id="igra" class="hidden">
+  <div class="meta" style="margin-bottom:2px"><span>Рабочая папка</span><span id="prog">лист 1</span><span id="mode-label">обычный режим</span></div>
+  <div class="row r-31">
+    <div class="card">
+      <div class="tag"><span>01 / Лист</span><i id="frag-no">01</i></div>
+      <div class="badges"><span class="badge solid" id="b-fig">эллипсис</span><span class="badge" id="b-src">фонд</span></div>
+      <div class="poem" id="poem"></div>
+    </div>
+    <div class="card flush">
+      <div class="plate" data-plate style="min-height:100%">
+        <img alt="Марина Цветаева, 1925" data-srcs="1925.jpg">
+        <span>МЦ</span><em>1924</em>
+        <div class="cap">Лист фонда</div>
+      </div>
+    </div>
+  </div>
+  <div class="row r-21">
+    <div class="card">
+      <div class="tag"><span>02 / Варианты трансформации</span><i>клавиши 1–3</i></div>
+      <div class="opts" id="opts" role="group" aria-label="Варианты строки"></div>
+    </div>
+    <div class="card">
+      <div class="tag"><span>03 / Счёт</span><i id="streak-label">серия 0</i></div>
+      <div class="ink-row">
+        <span id="ink-seal"></span>
+        <div><div class="inknum" id="ink-num">30</div><div class="inkcap">единиц чернил</div><div class="delta" id="delta"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="row r-act">
+    <button class="btn" id="check">Проверить и запечатать</button>
+    <button class="btn line" id="hint">Справка · <span id="hint-cost">5</span></button>
+    <button class="btn line" id="next">Следующий · <span id="next-cost">10</span></button>
+  </div>
+  <div class="row r-21">
+    <div class="card" id="verdict-card">
+      <div class="tag"><span>04 / Заключение</span><i>оттиск</i></div>
+      <div id="verdict"><p class="empty">ожидает проверки</p></div>
+    </div>
+    <div class="card">
+      <div class="tag"><span>05 / Разбор</span><i id="raz-state">закрыт</i></div>
+      <p class="note dim" id="note">Справка открывает разбор фигуры до проверки.</p>
+    </div>
+  </div>
+  <div class="row r-full">
+    <div class="card">
+      <div class="tag"><span>06 / Отметки</span><i id="stamp-count">0 печатей</i></div>
+      <div id="stamps"><p class="empty">коллекция пуста · запечатайте первый лист</p></div>
+    </div>
+  </div>
+</section>
+<section id="atlas">
+  <div class="meta" style="margin:44px 0 14px"><span>Приложение к фонду</span><span>Атлас фигур</span><span>Сверено по тексту</span></div>
+  <div class="card">
+    <div class="tag"><span>07 / Атлас</span><i>две фигуры</i></div>
+    <h2 class="display" style="font-size:clamp(30px,4.8vw,62px)">Эллипсис<br><span class="thin">и парцелляция</span></h2>
+    <p class="lead" style="max-width:66ch">Обе поэмы 1924 года держатся на этих двух приёмах. Ниже — подлинные строки с выделенным местом фигуры: то, что игра просит восстановить.</p>
+  </div>
+  <div class="atlas">
+    <div class="card">
+      <div class="tag"><span>08 / Эллипсис</span><i>пропуск члена</i></div>
+      <p class="note">Пропущен член предложения — чаще всего связка или сказуемое. На его месте Цветаева ставит тире, и фраза держится на одном дыхании.</p>
+      <div class="spec"><div class="q">И душа <b>—</b> горе.</div><div class="src">Поэма Горы · Посвящение</div><div class="why">Пропущена связка: душа <em>есть</em> горе.</div></div>
+      <div class="spec"><div class="q">В каждой реснице <b>—</b> вызов.</div><div class="src">Поэма Конца · 1</div><div class="why">Тире вместо сказуемого: в реснице <em>есть</em> вызов.</div></div>
+      <div class="spec"><div class="q">Вся жизнь <b>—</b> в боку!</div><div class="src">Поэма Конца · 8</div><div class="why">Тире на месте пропущенной связки: жизнь сосредоточена в боку.</div></div>
+    </div>
+    <div class="card">
+      <div class="tag"><span>09 / Парцелляция</span><i>дробление фразы</i></div>
+      <p class="note">Одна мысль разрезается точками, восклицаниями и тире на самостоятельные отрезки. Каждый отрезок получает собственный удар.</p>
+      <div class="spec"><div class="q">От любви<b>.</b> Равенства знак.</div><div class="src">Поэма Горы · Послесловие</div><div class="why">Точка отрывает обстоятельство от предыдущей строки.</div></div>
+      <div class="spec"><div class="q">Поле<b>.</b> Изгородь<b>.</b><br>Брат стоим с сестрой.</div><div class="src">Поэма Конца · 12</div><div class="why">Два назывных обрывка перед основной фразой.</div></div>
+      <div class="spec"><div class="q">Мост<b>.</b></div><div class="src">Поэма Конца · 8</div><div class="why">Целая строфа из одного слова с точкой — предел приёма.</div></div>
+    </div>
+  </div>
+</section>
+<section id="poet">
+  <div class="row r-13" style="margin-top:44px">
+    <div class="card flush">
+      <div class="plate" data-plate style="min-height:100%">
+        <img alt="Марина Цветаева, 1911" data-srcs="1911.jpg">
+        <span>МЦ</span><em>1911</em>
+        <div class="cap">Волошин · Коктебель · 1911</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tag"><span>10 / О поэте и фонде</span><i>1892–1941</i></div>
+      <h2 class="display" style="font-size:clamp(28px,4.2vw,56px)">Марина<br><span class="thin">Цветаева</span></h2>
+      <p class="lead" style="max-width:64ch">«Поэма Горы» и «Поэма Конца» написаны в 1924 году. Фонд архива — сорок листов: по десять эллипсисов и десять парцелляций из каждой поэмы. Все строки и вся пунктуация взяты из авторского текста; искажённые варианты построены снятием тире, заменой его запятой или склейкой отрезков.</p>
+      <div class="howto" style="margin-top:20px">
+        <div><b>1924</b><span>год обеих поэм</span></div>
+        <div><b>40</b><span>листов в фонде</span></div>
+        <div><b>20+20</b><span>эллипсис · парцелляция</span></div>
+        <div><b>7</b><span>печатей в коллекции</span></div>
+      </div>
+      <p class="lead" style="max-width:64ch">Портретные плашки — часть оформления фонда. Если положить рядом с файлом снимки <strong>1913.jpg</strong>, <strong>1925.jpg</strong>, <strong>1911.jpg</strong>, они встанут на место плашек сами.</p>
+    </div>
+  </div>
+</section>
+</div>
+<script>
+"use strict";
+(function(){
+var LEAVES=[
+{t:"И душа — горе.",o:["И душа — горе.","И душа, горе.","И душа горе."],c:0,d:20,f:"ell",fund:"gora",p:"Поэма Горы · Посвящение",h:"Тире на месте пропущенной связки: душа есть горе."},
+{t:"Не Парнас, не Синай —\nПросто голый казарменный\nХолм.",o:["Не Парнас, не Синай —\nПросто голый казарменный\nХолм.","Не Парнас, не Синай,\nпросто голый казарменный\nхолм.","Не Парнас! Не Синай!\nПросто голый казарменный холм!"],c:0,d:28,f:"ell",fund:"gora",p:"Поэма Горы · II",h:"Тире заменяет пропущенное «это»: гора — не Парнас, а холм."},
+{t:"Та гора была — миры!",o:["Та гора была — миры!","Та гора была, миры!","Та гора была мирами!"],c:0,d:22,f:"ell",fund:"gora",p:"Поэма Горы · I",h:"Тире вместо связки: гора приравнивается к мирам."},
+{t:"Рай — не берись, коль жгуч!",o:["Рай — не берись, коль жгуч!","Рай, не берись, коль жгуч!","Рай: не берись, коль жгуч!"],c:0,d:24,f:"ell",fund:"gora",p:"Поэма Горы · III",h:"Тире отсекает названное подлежащее от приказа."},
+{t:"Рай — сквознякам сквозняк!",o:["Рай — сквознякам сквозняк!","Рай, сквознякам сквозняк!","Рай сквознякам сквозняк!"],c:0,d:22,f:"ell",fund:"gora",p:"Поэма Горы · III",h:"Пропущена связка «есть», тире держит удар."},
+{t:"И ресницы твои — зазубринами,",o:["И ресницы твои — зазубринами,","И ресницы твои, зазубринами,","И ресницы твои зазубринами,"],c:0,d:20,f:"ell",fund:"gora",p:"Поэма Горы · IV",h:"Тире вместо пропущенной связки перед творительным."},
+{t:"Просто — холм, просто — бугор…",o:["Просто — холм, просто — бугор…","Просто холм, просто бугор…","Просто: холм, просто: бугор…"],c:0,d:24,f:"ell",fund:"gora",p:"Поэма Горы · V",h:"Два эллипсиса подряд: пропущено «это» в обоих."},
+{t:"Губ — непреложнейшее родство!",o:["Губ — непреложнейшее родство!","Губ, непреложнейшее родство!","Губ непреложнейшее родство!"],c:0,d:22,f:"ell",fund:"gora",p:"Поэма Горы · VI",h:"Тире на месте связки между губами и родством."},
+{t:"Гордиев — долг и страсть.",o:["Гордиев — долг и страсть.","Гордиев, долг и страсть.","Гордиев: долг и страсть."],c:0,d:26,f:"ell",fund:"gora",p:"Поэма Горы · VII",h:"Узел назван, связка опущена: Гордиев — долг и страсть."},
+{t:"Любовь — связь, а не сыск.",o:["Любовь — связь, а не сыск.","Любовь, связь, а не сыск.","Любовь связь, а не сыск."],c:0,d:20,f:"ell",fund:"gora",p:"Поэма Горы · Послесловие",h:"Тире между подлежащим и сказуемым-существительным."},
+{t:"Холм. — Равняйся! Стреляй!",o:["Холм. — Равняйся! Стреляй!","Холм, равняйся, стреляй.","Холм — равняйся — стреляй."],c:0,d:24,f:"par",fund:"gora",p:"Поэма Горы · II",h:"Точка обрывает описание, дальше две отдельные команды."},
+{t:"Завтра! Не сразу!",o:["Завтра! Не сразу!","Завтра, не сразу.","Завтра — не сразу."],c:0,d:22,f:"par",fund:"gora",p:"Поэма Горы · VII",h:"Два восклицательных обрывка вместо одного предложения."},
+{t:"Гор — пишутся — так.",o:["Гор — пишутся — так.","Гор пишутся так.","Гор, пишутся, так."],c:0,d:28,f:"par",fund:"gora",p:"Поэма Горы · VII",h:"Два тире разрывают фразу на три удара."},
+{t:"Счастья — в доме! Любви без вымыслов!\nБез вытягивания жил!",o:["Счастья — в доме! Любви без вымыслов!\nБез вытягивания жил!","Счастья в доме, любви без вымыслов,\nбез вытягивания жил.","Счастья в доме! Любви без вымыслов, без вытягивания жил."],c:0,d:30,f:"par",fund:"gora",p:"Поэма Горы · IX",h:"Три отдельных восклицания: каждое пожелание обособлено."},
+{t:"Я не помню тебя — отдельно.",o:["Я не помню тебя — отдельно.","Я не помню тебя отдельно.","Я не помню тебя, отдельно."],c:0,d:20,f:"par",fund:"gora",p:"Поэма Горы · Послесловие",h:"Тире отсекает слово в самостоятельный смысловой удар."},
+{t:"Без примет. Белым пробелом —\nВесь.",o:["Без примет. Белым пробелом —\nВесь.","Без примет, белым пробелом,\nвесь.","Без примет белым пробелом весь."],c:0,d:28,f:"par",fund:"gora",p:"Поэма Горы · Послесловие",h:"Точка и тире дробят мысль на три части."},
+{t:"Рана — сплошь.",o:["Рана — сплошь.","Рана сплошь.","Рана, сплошь."],c:0,d:20,f:"par",fund:"gora",p:"Поэма Горы · Послесловие",h:"Оборванная фраза в скобках — предельная парцелляция."},
+{t:"Без примет. Верно — особый —\nВесь.",o:["Без примет. Верно — особый —\nВесь.","Без примет, верно, особый,\nвесь.","Без примет верно особый весь."],c:0,d:30,f:"par",fund:"gora",p:"Поэма Горы · Послесловие",h:"Точка и два тире дробят фразу на четыре удара."},
+{t:"От любви. Равенства знак.",o:["От любви. Равенства знак.","От любви равенства знак.","От любви — равенства знак."],c:0,d:26,f:"par",fund:"gora",p:"Поэма Горы · Послесловие",h:"Точка отрывает «от любви» от предыдущей строки."},
+{t:"— Памяти месть.",o:["— Памяти месть.","Памяти месть.","Памяти, месть."],c:0,d:24,f:"par",fund:"gora",p:"Поэма Горы · Послесловие",h:"Тире в начале строки: реплика-обрывок после двоеточия."},
+{t:"В каждой реснице — вызов.",o:["В каждой реснице — вызов.","В каждой реснице, вызов.","В каждой реснице вызов."],c:0,d:20,f:"ell",fund:"konec",p:"Поэма Конца · 1",h:"Тире на месте пропущенной связки: в реснице есть вызов."},
+{t:"Так — государыням руку,\nМертвым — так…",o:["Так — государыням руку,\nМертвым — так…","Так государыням руку,\nмертвым так…","Так, государыням руку,\nмертвым, так…"],c:0,d:26,f:"ell",fund:"konec",p:"Поэма Конца · 1",h:"Два тире заменяют пропущенный глагол: так целуют государыням руку."},
+{t:"Мчащийся простолюдин\nЛоктем — в бок.",o:["Мчащийся простолюдин\nЛоктем — в бок.","Мчащийся простолюдин\nлоктем в бок.","Мчащийся простолюдин\nлоктем, в бок."],c:0,d:22,f:"ell",fund:"konec",p:"Поэма Конца · 1",h:"Тире вместо сказуемого: локтем ударил в бок."},
+{t:"То, что вчера — по пояс,\nВдруг — до звезд.",o:["То, что вчера — по пояс,\nВдруг — до звезд.","То, что вчера по пояс,\nвдруг до звезд.","То, что вчера, по пояс,\nвдруг, до звезд."],c:0,d:28,f:"ell",fund:"konec",p:"Поэма Конца · 1",h:"Два тире на месте опущенных сказуемых: было по пояс, стало до звёзд."},
+{t:"Один — над книжкой чековой,\nДругой — над ручкой лайковой,",o:["Один — над книжкой чековой,\nДругой — над ручкой лайковой,","Один над книжкой чековой,\nдругой над ручкой лайковой,","Один, над книжкой чековой,\nдругой, над ручкой лайковой,"],c:0,d:28,f:"ell",fund:"konec",p:"Поэма Конца · 4",h:"Тире заменяют общее сказуемое «работает», вынесенное в конец строфы."},
+{t:"Вся жизнь — в боку!",o:["Вся жизнь — в боку!","Вся жизнь в боку!","Вся жизнь, в боку!"],c:0,d:20,f:"ell",fund:"konec",p:"Поэма Конца · 8",h:"Тире на месте пропущенной связки: жизнь сосредоточена в боку."},
+{t:"Он — ухо и он же — эхо,",o:["Он — ухо и он же — эхо,","Он ухо и он же эхо,","Он, ухо и он же, эхо,"],c:0,d:26,f:"ell",fund:"konec",p:"Поэма Конца · 8",h:"Две опущенные связки в одном стихе."},
+{t:"Смешку — без причин,\nУсмешке — без умысла,\nЛицу — без морщин, —",o:["Смешку — без причин,\nУсмешке — без умысла,\nЛицу — без морщин, —","Смешку без причин,\nусмешке без умысла,\nлицу без морщин, —","Смешку, без причин,\nусмешке, без умысла,\nлицу, без морщин, —"],c:0,d:30,f:"ell",fund:"konec",p:"Поэма Конца · 10",h:"Три тире заменяют общее пропущенное сказуемое в перечне."},
+{t:"Мачеха — не мать!",o:["Мачеха — не мать!","Мачеха не мать!","Мачеха, не мать!"],c:0,d:20,f:"ell",fund:"konec",p:"Поэма Конца · 12",h:"Тире между подлежащим и сказуемым-существительным."},
+{t:"Поэты — жиды!",o:["Поэты — жиды!","Поэты жиды!","Поэты, жиды!"],c:0,d:22,f:"ell",fund:"konec",p:"Поэма Конца · 12",h:"Классический эллипсис: тире вместо связки в уравнении."},
+{t:"И — набережная. Последняя.",o:["И — набережная. Последняя.","И набережная, последняя.","И — набережная, последняя."],c:0,d:24,f:"par",fund:"konec",p:"Поэма Конца · 7",h:"Точка отсекает «Последняя» в самостоятельный удар."},
+{t:"Всё. Порознь и без руки,\nЧурающимися соседями\nБредем.",o:["Всё. Порознь и без руки,\nЧурающимися соседями\nБредем.","Всё порознь и без руки,\nчурающимися соседями\nбредем.","Всё, порознь и без руки,\nчурающимися соседями\nбредем."],c:0,d:28,f:"par",fund:"konec",p:"Поэма Конца · 7",h:"«Всё.» — отдельное предложение-обрывок перед длинной фразой."},
+{t:"Столб. Отчего бы лбом не стукнуться\nВ кровь?",o:["Столб. Отчего бы лбом не стукнуться\nВ кровь?","Столб, отчего бы лбом не стукнуться\nв кровь?","Столб — отчего бы лбом не стукнуться\nв кровь?"],c:0,d:24,f:"par",fund:"konec",p:"Поэма Конца · 7",h:"Назывное «Столб.» отделено точкой от вопроса."},
+{t:"— Смешок. Сквозь смех —\nСмерть. Жест.",o:["— Смешок. Сквозь смех —\nСмерть. Жест.","— Смешок, сквозь смех\nсмерть, жест.","— Смешок сквозь смех —\nсмерть и жест."],c:0,d:30,f:"par",fund:"konec",p:"Поэма Конца · 6",h:"Четыре отрезка, разделённые точками и тире."},
+{t:"Значит, не надо.\nЗначит, не надо.\nПлакать не надо.",o:["Значит, не надо.\nЗначит, не надо.\nПлакать не надо.","Значит, не надо,\nзначит, не надо,\nплакать не надо.","Значит не надо значит не надо\nплакать не надо."],c:0,d:26,f:"par",fund:"konec",p:"Поэма Конца · 6, рефрен",h:"Три отдельных предложения вместо одного — рефрен парцелляции."},
+{t:"Поле. Изгородь.\nБрат стоим с сестрой.",o:["Поле. Изгородь.\nБрат стоим с сестрой.","Поле, изгородь,\nбрат стоим с сестрой.","Поле и изгородь —\nбрат стоим с сестрой."],c:0,d:24,f:"par",fund:"konec",p:"Поэма Конца · 12",h:"Два назывных обрывка перед основной фразой."},
+{t:"Кто? Боги благие? Воры?",o:["Кто? Боги благие? Воры?","Кто, боги благие, воры?","Кто — боги благие, воры?"],c:0,d:22,f:"par",fund:"konec",p:"Поэма Конца · 9",h:"Три вопросительных отрезка — дробление одного вопроса."},
+{t:"Кон — ца…\n— Конец.",o:["Кон — ца…\n— Конец.","Конца…\n— Конец.","Кон — ца,\nконец."],c:0,d:30,f:"par",fund:"konec",p:"Поэма Конца · 8",h:"Слоговый разрыв и отдельная реплика — предельная парцелляция."},
+{t:"В слезах.\nЛебеда —\nНа вкус.",o:["В слезах.\nЛебеда —\nНа вкус.","В слезах лебеда\nна вкус.","В слезах, лебеда,\nна вкус."],c:0,d:28,f:"par",fund:"konec",p:"Поэма Конца · 13",h:"Фраза разбита на три строки-отрезка точкой и тире."},
+{t:"Мост.",o:["Мост.","Мост,","Мост…"],c:0,d:26,f:"par",fund:"konec",p:"Поэма Конца · 8",h:"Целая строфа из одного слова с точкой: слово становится предложением."}
+];
+LEAVES.forEach(function(l,i){l.id="L"+i;});
+var MODES={
+ normal:{pen:2,hint:5,skip:10,mult:1,label:"обычный режим",hints:true,desc:"Штраф 2 · справка 5 · пропуск 10 · множитель ×1"},
+ strict:{pen:5,hint:8,skip:14,mult:1.25,label:"строгий режим",hints:true,desc:"Штраф 5 · справка 8 · пропуск 14 · множитель ×1,25"},
+ archive:{pen:7,hint:0,skip:18,mult:1.6,label:"архивный режим",hints:false,desc:"Штраф 7 · справок нет · пропуск 18 · множитель ×1,6"}};
+var STAMPS={
+ first:["Первые чернила","первый верный лист"],
+ streak:["Мастер парцелляции","три верных подряд"],
+ ell:["Знаток эллипсиса","пять эллипсисов подряд"],
+ par:["Мастер разрыва","пять парцелляций подряд"],
+ keeper:["Хранитель фонда","все листы запечатаны"],
+ flawless:["Без помарок","круг без единой ошибки"],
+ archivist:["Архивариус","строгий круг без справок"]};
+var BKEY="lace-archive-best-v6";
+var CFG={fund:"gora",fig:"all",len:10,mode:"normal"};
+var S=null,timer=null,inkAnim=null,sealSeq=0,finishT=null;
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function shuffle(a){var r=a.slice(),i,j,t;for(i=r.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=r[i];r[i]=r[j];r[j]=t;}return r;}
+function cfg(){return MODES[CFG.mode];}
+function pool(){return LEAVES.filter(function(l){return (CFG.fund==="all"||l.fund===CFG.fund)&&(CFG.fig==="all"||l.f===CFG.fig);});}
+function byId(id){for(var i=0;i<LEAVES.length;i++)if(LEAVES[i].id===id)return LEAVES[i];return null;}
+function bkey(){return CFG.fund+"|"+CFG.fig+"|"+CFG.len+"|"+CFG.mode;}
+function readBest(){try{return JSON.parse(localStorage.getItem(BKEY)||"{}");}catch(e){return{};}}
+function sealSVG(letter,size,dark){
+  var id="sl"+(sealSeq++),disc=dark?"#0d0d0d":"#f2f1ee",ink=dark?"#f2f1ee":"#0d0d0d";
+  return '<svg class="seal" width="'+size+'" height="'+size+'" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+
+  '<defs><filter id="'+id+'" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="'+(sealSeq%89)+'" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs>'+
+  '<g filter="url(#'+id+')"><circle cx="100" cy="100" r="92" fill="'+disc+'"/>'+
+  '<circle cx="100" cy="100" r="80" fill="none" stroke="'+ink+'" stroke-width="2" opacity=".85"/>'+
+  '<circle cx="100" cy="100" r="73" fill="none" stroke="'+ink+'" stroke-width=".8" opacity=".45"/>'+
+  '<g fill="none" stroke="'+ink+'" stroke-width="2.4" stroke-linecap="round">'+
+  '<path d="M100 148 L100 62" stroke-width="3"/><path d="M100 132 Q80 122 71 111"/><path d="M100 116 Q78 107 69 95"/><path d="M100 100 Q81 92 74 82"/>'+
+  '<path d="M100 132 Q120 122 129 111"/><path d="M100 116 Q122 107 131 95"/><path d="M100 100 Q119 92 126 82"/>'+
+  '<path d="M100 84 Q91 72 89 61"/><path d="M100 84 Q109 72 111 61"/><path d="M100 74 L100 55"/></g>'+
+  '<g fill="'+ink+'"><circle cx="71" cy="111" r="4"/><circle cx="69" cy="95" r="3.4"/><circle cx="74" cy="82" r="3.4"/><circle cx="129" cy="111" r="4"/><circle cx="131" cy="95" r="3.4"/><circle cx="126" cy="82" r="3.4"/><circle cx="89" cy="61" r="3.4"/><circle cx="111" cy="61" r="3.4"/><circle cx="100" cy="55" r="3.8"/></g>'+
+  '<text x="100" y="176" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="20" letter-spacing="2" fill="'+ink+'">'+esc(letter)+'</text></g></svg>';
+}
+var audioOn=true,actx=null;
+function ac(){if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){actx=null;}}if(actx&&actx.state==="suspended"){try{actx.resume();}catch(e){}}return actx;}
+function tone(f,dur,type,vol,delay){if(!audioOn)return;var c=ac();if(!c)return;var t0=c.currentTime+(delay||0),o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol||.16,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+.03);}
+function noise(dur,vol){if(!audioOn)return;var c=ac();if(!c)return;var len=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0),i;for(i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);var s=c.createBufferSource();s.buffer=b;var f=c.createBiquadFilter();f.type="lowpass";f.frequency.value=880;var g=c.createGain();g.gain.value=vol||.15;s.connect(f);f.connect(g);g.connect(c.destination);s.start();}
+var sfx={stamp:function(){noise(.16,.2);tone(150,.16,"sine",.22);tone(330,.22,"triangle",.09,.05);},bad:function(){noise(.1,.1);tone(94,.26,"sine",.2);},pick:function(){tone(680,.05,"square",.045);},turn:function(){noise(.09,.08);tone(430,.1,"triangle",.06);},win:function(){[392,523,659,784].forEach(function(f,i){tone(f,.5,"triangle",.12,i*.09);});},lose:function(){[220,175,131].forEach(function(f,i){tone(f,.55,"sine",.15,i*.13);});}};
+var fx=$("fx"),ctx=fx.getContext("2d"),parts=[],rings=[],raf=null;
+function sizeFx(){var d=Math.min(window.devicePixelRatio||1,2);fx.width=Math.floor(innerWidth*d);fx.height=Math.floor(innerHeight*d);fx.style.width=innerWidth+"px";fx.style.height=innerHeight+"px";ctx.setTransform(d,0,0,d,0,0);}
+sizeFx();addEventListener("resize",sizeFx);
+function burst(x,y,good){var n=good?26:13,i,a,sp;for(i=0;i<n;i++){a=Math.random()*6.283;sp=(good?2.6:1.6)*(.4+Math.random());parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.3,r:(good?2.3:1.6)*(.5+Math.random()),life:1,c:good?(Math.random()<.72?"#0d0d0d":"#f2f1ee"):"#7a7873"});}if(good)rings.push({x:x,y:y,r:12,life:1});if(!raf)raf=requestAnimationFrame(tick);}
+function tick(){ctx.clearRect(0,0,innerWidth,innerHeight);var i,g,p;for(i=rings.length-1;i>=0;i--){g=rings[i];g.r+=5.2;g.life-=.035;if(g.life<=0){rings.splice(i,1);continue;}ctx.globalAlpha=Math.max(g.life,0)*.5;ctx.strokeStyle="#f2f1ee";ctx.lineWidth=2;ctx.beginPath();ctx.arc(g.x,g.y,g.r,0,6.283);ctx.stroke();}for(i=parts.length-1;i>=0;i--){p=parts[i];p.vy+=.14;p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.life-=.022;if(p.life<=0){parts.splice(i,1);continue;}ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();}ctx.globalAlpha=1;if(parts.length||rings.length)raf=requestAnimationFrame(tick);else{raf=null;ctx.clearRect(0,0,innerWidth,innerHeight);}}
+function burstAt(el,good){if(!el)return;var r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,good);}
+function jolt(){var w=$("wrap");w.classList.remove("jolt");void w.offsetWidth;w.classList.add("jolt");}
+function bindSeg(id,key,cast){var box=$(id);Array.prototype.forEach.call(box.children,function(b){b.addEventListener("click",function(){Array.prototype.forEach.call(box.children,function(x){x.setAttribute("aria-pressed","false");});b.setAttribute("aria-pressed","true");CFG[key]=cast?cast(b.dataset.v):b.dataset.v;refreshSettings();sfx.pick();});});}
+bindSeg("seg-fund","fund");bindSeg("seg-fig","fig");bindSeg("seg-len","len",function(v){return parseInt(v,10);});bindSeg("seg-mode","mode");
+function refreshSettings(){var p=pool(),n=CFG.len>0?Math.min(CFG.len,p.length):p.length;$("mode-desc").textContent=cfg().desc;$("round-summary").textContent=n>0?("в круге "+n+" листов из "+p.length):"под этот фильтр листов нет";$("open").disabled=n===0;$("open").textContent=n===0?"Нет листов под выбранный фильтр":"Сорвать печать и открыть архив";var b=readBest()[bkey()];$("best-line").textContent=b?("Лучший круг: "+b.sealed+"/"+b.total+" · "+b.ink+" чернил · "+b.rank):"Лучший круг ещё не записан";}
+function newRound(){var p=pool();if(!p.length)return false;var picked=shuffle(p);if(CFG.len>0)picked=picked.slice(0,Math.min(CFG.len,picked.length));picked.sort(function(a,b){return a.d-b.d;});var opt={};picked.forEach(function(l){opt[l.id]=shuffle([0,1,2]);});S={ids:picked.map(function(l){return l.id;}),opt:opt,pos:0,ink:30,sel:null,locked:false,over:false,streak:0,bestStreak:0,ellRun:0,parRun:0,mistakes:0,hints:0,sealed:{},skipped:{},hinted:{},ledger:{},wrong:{},earned:[],t0:Date.now(),elapsed:0};return true;}
+function leaf(){return byId(S.ids[S.pos]);}
+function doneCount(){var n=0;S.ids.forEach(function(id){if(S.sealed[id]||S.skipped[id])n++;});return n;}
+function fmt(ms){var s=Math.floor(ms/1000),m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0"+r:r);}
+function startClock(){if(timer)clearInterval(timer);timer=setInterval(function(){if(!S||S.over)return;S.elapsed=Date.now()-S.t0;$("clock").textContent=fmt(S.elapsed);},500);}
+function stopClock(){if(timer){clearInterval(timer);timer=null;}}
+function paintInk(prev){var target=S.ink,node=$("ink-num"),from=(typeof prev==="number")?prev:target,t0=performance.now();if(inkAnim)cancelAnimationFrame(inkAnim);function step(now){var k=Math.min((now-t0)/380,1),e=1-Math.pow(1-k,3);node.textContent=Math.round(from+(target-from)*e);if(k<1)inkAnim=requestAnimationFrame(step);else inkAnim=null;}inkAnim=requestAnimationFrame(step);$("mast-ink").textContent=target;$("ink-seal").innerHTML=sealSVG(String(target),120,true);$("streak-label").textContent="серия "+S.streak;}
+function paintDots(){if(!S){$("dots").innerHTML="";return;}$("dots").innerHTML=S.ids.slice(0,26).map(function(id,i){var c="dot";if(S.sealed[id])c+=" sealed";else if(S.skipped[id])c+=" skipped";if(i===S.pos&&!S.over)c+=" cur";return '<span class="'+c+'"></span>';}).join("");}
+function setDelta(v){var d=$("delta");d.textContent=v>0?("+"+v+" чернил"):v<0?(v+" чернил"):"";d.className="delta"+(v<0?" down":"");}
+/* 🌸 Маскируем ВСЕ знаки препинания в задании, чтобы не спойлерить ответ */
+function maskPunct(s){return s.replace(/[—–.!?,…:]/g,"___");}
+function paintQuestion(){var l=leaf(),n=String(S.pos+1),tot=String(S.ids.length);if(n.length<2)n="0"+n;$("b-fig").textContent=l.f==="ell"?"эллипсис":"парцелляция";$("b-src").textContent=l.p;var displayText=esc(maskPunct(l.t));$("poem").innerHTML='<span class="qmeta">лист '+n+' / '+tot+' · 1924 · '+l.p+' · ценность '+Math.round(l.d*cfg().mult)+'</span>'+displayText;$("frag-no").textContent=n+" / "+tot;$("prog").textContent="лист "+(S.pos+1)+" из "+S.ids.length;$("mode-label").textContent=cfg().label;$("hint-cost").textContent=cfg().hints?cfg().hint:"—";$("next-cost").textContent=S.sealed[l.id]?"бесплатно":cfg().skip;paintRazbor();$("hint").disabled=!cfg().hints||!!S.hinted[l.id]||S.over||S.locked;$("next").disabled=S.over;paintDots();}
+function paintRazbor(){var l=leaf(),open=!!S.hinted[l.id]||S.locked||S.over;if(!cfg().hints&&!S.locked&&!S.over){$("raz-state").textContent="архивный режим";$("note").className="note dim";$("note").textContent="Справки недоступны. Разбор откроется после проверки.";return;}if(open){$("raz-state").textContent=l.f==="ell"?"эллипсис":"парцелляция";$("note").className="note";$("note").textContent=l.h;}else{$("raz-state").textContent="закрыт";$("note").className="note dim";$("note").textContent="Справка стоит "+cfg().hint+" чернил и открывает разбор до проверки. После проверки разбор откроется бесплатно.";}}
+function paintOptions(){var l=leaf(),ord=S.opt[l.id];if(!S.wrong[l.id])S.wrong[l.id]=[];$("opts").innerHTML=ord.map(function(oi,i){var bad=S.wrong[l.id].indexOf(oi)>=0;return '<button class="opt'+(bad?" bad":"")+'" data-oi="'+oi+'" aria-pressed="false"'+(bad?" disabled":"")+'><span class="num">0'+(i+1)+'</span><span class="dot"></span><span>'+esc(l.o[oi])+'</span></button>';}).join("");Array.prototype.forEach.call($("opts").children,function(b){b.addEventListener("click",function(){select(parseInt(b.dataset.oi,10));});});}
+function select(oi){if(!S||S.locked||S.over)return;var l=leaf();if((S.wrong[l.id]||[]).indexOf(oi)>=0)return;S.sel=oi;sfx.pick();Array.prototype.forEach.call($("opts").children,function(b){b.setAttribute("aria-pressed",String(parseInt(b.dataset.oi,10)===oi));});}
+function paintVerdict(ok,msg,sub){$("verdict").innerHTML='<div class="seal-wrap'+(ok?" hit":"")+'">'+sealSVG(ok?"✓":"✗",100,ok)+'</div><p class="verdict'+(ok?"":" no")+'">'+esc(msg)+'</p>'+(sub?'<p class="vsub">'+esc(sub)+'</p>':"");$("check").disabled=S.locked||S.over;}
+function plural(n){return n===1?"печать":(n>=2&&n<=4?"печати":"печатей");}
+function paintStamps(){var n=S?S.earned.length:0;$("stamp-count").textContent=n+" "+plural(n);if(!n){$("stamps").innerHTML='<p class="empty">коллекция пуста · запечатайте первый лист</p>';return;}$("stamps").innerHTML='<div class="stamps">'+S.earned.map(function(k){return '<div class="stamp">'+sealSVG("✦",92,true)+'<div class="stamp-n">'+STAMPS[k][0]+'</div><div class="stamp-d">'+STAMPS[k][1]+'</div></div>';}).join("")+'</div>';}
+function award(k){if(S.earned.indexOf(k)<0){S.earned.push(k);paintStamps();}}
+function maybeFinish(){if(S.over||finishT)return;if(doneCount()>=S.ids.length)finishT=setTimeout(function(){finishT=null;finish("done");},950);}
+function check(){if(!S||S.over||S.locked)return;var l=leaf(),btns=$("opts").children,prev=S.ink,c;if(S.sel===null){paintVerdict(false,"не выбран вариант","выберите одну из трёх строк");c=$("verdict-card");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");sfx.bad();return;}if(S.sel===l.c){var bonus=S.streak>=2?5:0,gain=Math.round(l.d*cfg().mult)+bonus;S.ink+=gain;S.ledger[l.id]=(S.ledger[l.id]||0)+gain;S.sealed[l.id]=true;S.streak++;if(S.streak>S.bestStreak)S.bestStreak=S.streak;if(l.f==="ell"){S.ellRun++;S.parRun=0;if(S.ellRun>=5)award("ell");}else{S.parRun++;S.ellRun=0;if(S.parRun>=5)award("par");}S.locked=true;award("first");if(S.streak>=3)award("streak");Array.prototype.forEach.call(btns,function(b){if(parseInt(b.dataset.oi,10)===l.c)b.classList.add("good");b.disabled=true;});paintVerdict(true,"верно · лист запечатан","+"+gain+" чернил"+(bonus?" · серия ×"+S.streak:"")+" · "+(l.f==="ell"?"эллипсис":"парцелляция"));setDelta(gain);sfx.stamp();burstAt($("verdict"),true);$("next-cost").textContent="бесплатно";}else{var pen=cfg().pen;S.ink=Math.max(0,S.ink-pen);S.ledger[l.id]=(S.ledger[l.id]||0)-pen;S.streak=0;S.ellRun=0;S.parRun=0;S.mistakes++;S.wrong[l.id]=(S.wrong[l.id]||[]).concat([S.sel]);Array.prototype.forEach.call(btns,function(b){if(parseInt(b.dataset.oi,10)===S.sel){b.classList.add("bad");b.disabled=true;}b.setAttribute("aria-pressed","false");});paintVerdict(false,"ошибка · чернила пролиты","−"+pen+" · неверный вариант исключён, попробуйте другой");setDelta(-pen);sfx.bad();burstAt($("verdict"),false);jolt();S.sel=null;}paintInk(prev);paintDots();paintRazbor();$("hint").disabled=true;if(S.ink<=0){finish("dry");return;}maybeFinish();}
+function hint(){if(!S||S.over||S.locked||!cfg().hints)return;var l=leaf();if(S.hinted[l.id])return;if(S.ink<cfg().hint){paintVerdict(false,"мало чернил","справка стоит "+cfg().hint);sfx.bad();return;}var prev=S.ink;S.ink-=cfg().hint;S.ledger[l.id]=(S.ledger[l.id]||0)-cfg().hint;S.hinted[l.id]=true;S.hints++;$("hint").disabled=true;setDelta(-cfg().hint);paintInk(prev);paintRazbor();sfx.turn();if(S.ink<=0)finish("dry");}
+function next(){if(!S||S.over)return;if(finishT){clearTimeout(finishT);finishT=null;}var l=leaf(),prev=S.ink,s,p;if(!S.sealed[l.id]){if(S.ink<cfg().skip){paintVerdict(false,"мало чернил","пропуск стоит "+cfg().skip+" · запечатайте лист");sfx.bad();return;}S.ink-=cfg().skip;S.ledger[l.id]=(S.ledger[l.id]||0)-cfg().skip;S.skipped[l.id]=true;setDelta(-cfg().skip);}else setDelta(0);paintInk(prev);if(doneCount()>=S.ids.length){finish("done");return;}for(s=1;s<=S.ids.length;s++){p=(S.pos+s)%S.ids.length;if(!S.sealed[S.ids[p]]&&!S.skipped[S.ids[p]]){S.pos=p;break;}}S.sel=null;S.locked=false;paintQuestion();paintOptions();$("verdict").innerHTML='<p class="empty">ожидает проверки</p>';$("check").disabled=false;sfx.turn();if(S.ink<=0)finish("dry");}
+function rank(sealed,total){if(sealed===total&&S.mistakes===0)return "Архивариус";if(sealed===total)return "Хранитель";if(sealed>=Math.ceil(total*.75))return "Переписчик";if(sealed>=Math.ceil(total*.5))return "Подмастерье";if(sealed>=1)return "Читатель";return "Гость";}
+function finish(kind){if(!S||S.over)return;S.over=true;S.locked=true;S.elapsed=Date.now()-S.t0;stopClock();if(finishT){clearTimeout(finishT);finishT=null;}var sealed=0;S.ids.forEach(function(id){if(S.sealed[id])sealed++;});var total=S.ids.length,rk=rank(sealed,total),dry=(kind==="dry");if(sealed===total)award("keeper");if(sealed===total&&S.mistakes===0)award("flawless");if(sealed===total&&CFG.mode!=="normal"&&S.hints===0)award("archivist");$("check").disabled=true;$("hint").disabled=true;$("next").disabled=true;$("clock").textContent=fmt(S.elapsed);paintDots();paintStamps();paintRazbor();if(dry)sfx.lose();else sfx.win();var all=readBest(),b=all[bkey()];if(!b||sealed>b.sealed||(sealed===b.sealed&&S.ink>b.ink)){all[bkey()]={sealed:sealed,total:total,ink:S.ink,rank:rk};try{localStorage.setItem(BKEY,JSON.stringify(all));}catch(e){}refreshSettings();}var rows=S.ids.map(function(id,i){var l=byId(id);if(!l)return "";var st=S.sealed[id]?'<span class="st s">запечатан</span>':(S.skipped[id]?'<span class="st k">пропущен</span>':'<span class="st k">не начат</span>');var d=S.ledger[id]||0,nn=(i+1<10?"0":"")+(i+1);return '<div class="prow"><span>'+nn+'</span><span class="snip">'+esc(l.t.replace(/\n/g," "))+'</span><span class="fg">'+(l.f==="ell"?"эллип":"парцел")+'</span>'+st+'<span class="dl">'+(d>0?"+"+d:(d===0?"—":d))+'</span></div>';}).join("");var old=$("veil");if(old)old.remove();var v=document.createElement("div");v.className="veil";v.id="veil";v.innerHTML='<div class="sheet"><div class="meta"><span>Итог круга</span><span>'+cfg().label+'</span><span>'+fmt(S.elapsed)+'</span></div><h2 class="display" style="margin-top:16px">'+(dry?"Чернила<br>иссякли":"Архивъ<br>запечатанъ")+'</h2><p class="lead" style="max-width:58ch">'+(dry?"Фонд закрыт: восстанавливать строки больше нечем. Начните новый круг с полным запасом.":"Круг пройден. Запечатанные листы возвращены в фонд, оттиски остались в коллекции.")+'</p><div class="stats"><div class="stat"><b>'+sealed+'/'+total+'</b><span>запечатано</span></div><div class="stat"><b>'+S.ink+'</b><span>чернил осталось</span></div><div class="stat"><b>'+S.mistakes+'</b><span>ошибок</span></div><div class="stat"><b>'+S.bestStreak+'</b><span>лучшая серия</span></div></div><div class="proto"><div class="prow head"><span>№</span><span>лист</span><span class="fg">фигура</span><span>статус</span><span class="dl">чернила</span></div>'+rows+'</div><div class="rule"></div><div class="meta"><span>Звание</span><span>'+rk+'</span><span>'+S.earned.length+' '+plural(S.earned.length)+'</span></div>'+(S.earned.length?'<div class="stamps" style="margin-top:20px">'+S.earned.map(function(k){return '<div class="stamp">'+sealSVG("✦",80,true)+'<div class="stamp-n">'+STAMPS[k][0]+'</div><div class="stamp-d">'+STAMPS[k][1]+'</div></div>';}).join("")+'</div>':'')+'<div class="sheet-actions"><button class="btn" id="again">Новый круг</button><button class="btn line" id="review">Осмотреть архив</button></div></div>';document.body.appendChild(v);$("again").addEventListener("click",function(){v.remove();startGame();});$("review").addEventListener("click",function(){v.remove();});burst(innerWidth/2,innerHeight*.32,!dry);}
+function startGame(){if(!newRound()){refreshSettings();return;}var v=$("veil");if(v)v.remove();$("igra").classList.remove("hidden");$("check").disabled=false;$("next").disabled=false;$("verdict").innerHTML='<p class="empty">ожидает проверки</p>';$("clock").textContent="0:00";setDelta(0);paintInk(30);paintQuestion();paintOptions();paintStamps();startClock();sfx.stamp();burstAt($("ink-seal"),true);scrollTo({top:$("igra").getBoundingClientRect().top+scrollY-70,behavior:"smooth"});}
+/* 🌸 Фото: берём из файлов рядом с index.html, при неудаче — плашка МЦ */
+Array.prototype.forEach.call(document.querySelectorAll("[data-plate] img"),function(im){
+  var list=(im.dataset.srcs||"").split("|").filter(Boolean),k=0;
+  function fail(){k++;if(k<list.length){im.src=list[k];}else{im.style.display="none";}}
+  im.addEventListener("error",fail);
+  im.addEventListener("load",function(){if(im.naturalWidth>0)im.style.display="block";else fail();});
+  if(list.length)im.src=list[0];else im.style.display="none";
+});
+$("cover-seal").innerHTML=sealSVG("МТ",142,true);
+$("ink-seal").innerHTML=sealSVG("30",120,true);
+refreshSettings();paintDots();
+$("open").addEventListener("click",startGame);
+$("check").addEventListener("click",check);
+$("hint").addEventListener("click",hint);
+$("next").addEventListener("click",next);
+$("restart-top").addEventListener("click",startGame);
+$("snd").addEventListener("click",function(e){audioOn=!audioOn;e.currentTarget.setAttribute("aria-pressed",String(audioOn));e.currentTarget.textContent=audioOn?"звук":"тихо";if(audioOn)sfx.pick();});
+addEventListener("keydown",function(e){var tag=(e.target&&e.target.tagName)||"";if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;if($("veil")){if(e.key==="Enter"){var a=$("again");if(a)a.click();}return;}if(!S||$("igra").classList.contains("hidden"))return;if(e.key>="1"&&e.key<="3"){var b=$("opts").children[parseInt(e.key,10)-1];if(b&&!b.disabled)select(parseInt(b.dataset.oi,10));}else if(e.key==="Enter"){e.preventDefault();check();}else if(e.key==="n"||e.key==="т"){next();}else if(e.key==="h"||e.key==="р"){hint();}});
+var navLinks=document.querySelectorAll("[data-nav]");
+if("IntersectionObserver" in window){var obs=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){Array.prototype.forEach.call(navLinks,function(a){a.setAttribute("aria-current",String(a.dataset.nav===x.target.id));});}});},{rootMargin:"-45% 0px -50% 0px"});["fond","igra","atlas","poet"].forEach(function(id){var el=$(id);if(el)obs.observe(el);});}
+})();
+</script>
+</body>
+</html>
